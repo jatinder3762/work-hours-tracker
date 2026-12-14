@@ -2,6 +2,19 @@ window.initShiftUI=()=>{
   const form=document.getElementById('shiftForm');
   const saveButton=document.getElementById('saveBtn');
   if(!form||!saveButton)return;
+  // Open the native clock from anywhere in either time field.
+  for (const field of form.querySelectorAll('input[type="time"]')) {
+    if (typeof field.showPicker !== 'function') continue;
+    field.style.cursor = 'pointer';
+    field.addEventListener('click', event => {
+      if (event.defaultPrevented || field.matches(':disabled') || field.readOnly) return;
+      try {
+        field.showPicker();
+      } catch {
+        // Leave the browser's default time control available.
+      }
+    });
+  }
   const editor=$('shiftEditor'), action=$('shiftAction'), summary=$('selectedShiftSummary'), choices=$('shiftChoices');
   const deleteButton=document.createElement('button');
   deleteButton.id='deleteShift';deleteButton.type='button';deleteButton.className='btn shift-delete';deleteButton.textContent='Delete shift';deleteButton.hidden=true;
