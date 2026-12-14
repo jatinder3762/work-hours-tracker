@@ -209,3 +209,39 @@ select option{background:var(--surface);color:var(--ink)}
 .sidebar,.mobile-header{background:var(--chrome)}
 .brand-symbol,.welcome-logo,.preview-symbol{background:var(--logo);color:var(--ink)}
 .brand-symbol svg{stroke:var(--ink)}
+
+/* Pay history: fit the payment controls within the available card width. */
+.payments-page #periodHistory { min-width: 0; }
+#historyContent { container-type: inline-size; }
+.payments-page #periodHistory table { min-width: 0; }
+#periodHistory td:last-child { min-width: 0; }
+#periodRows .pay-status-choice { min-width: 0; padding-inline: 6px; font-size: 13px; }
+#periodRows .pay-status-toggle { max-width: 100%; }
+#periodRows .period-row-controls { gap: 6px; }
+@media (min-width: 721px) {
+  #periodHistory table { table-layout: fixed; }
+  #periodHistory :is(th,td) { white-space: normal; overflow-wrap: anywhere; padding: 10px 8px; }
+  #periodHistory th:nth-child(1) { width: 72px; }
+  #periodHistory th:nth-child(2) { width: 21%; }
+  #periodHistory th:nth-child(3) { width: 13%; }
+  #periodHistory th:nth-child(4) { width: 15%; }
+  #periodHistory th:last-child { width: 226px; }
+  #periodRows .period-row-controls { flex-direction: column; align-items: flex-end; }
+}
+@container (max-width: 815px) {
+  #periodHistory .table-wrap { border: 0; }
+  #periodHistory table { display: block; }
+  #periodHistory thead { display: none; }
+  #periodRows { display: grid; gap: 12px; }
+  #periodRows tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+  #periodRows tr td { display: block; min-width: 0; padding: 0; border: 0; text-align: left; }
+  #periodRows tr td:is(:first-child,:nth-child(2),:nth-child(5),:last-child) { grid-column: 1/-1; }
+  #periodRows td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+  #periodRows td .period-row-controls { flex-direction: row; align-items: center; justify-content: flex-start; }
+  #periodRows td .pay-status-toggle { flex: 1 1 200px; }
+  #periodRows td .pay-status-choice { flex: 1; }
+}
+@container (max-width: 250px) {
+  #periodRows td .pay-status-toggle { flex-direction: column; }
+  #periodRows td .pay-status-choice { width: 100%; }
+}
